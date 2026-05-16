@@ -14,6 +14,16 @@ import Doctorpre from "./Components/Doctorpreception";
 import ServiceAlldata from "./Components/ServiceAlldata";
 import Preceptionbill from "./Components/Preceptionbill";
 import BedManagementSingleFile from "./Components/BedManagementSingleFile"
+import AddWard from "./Components/AddWard";
+import AddFloor from "./Components/AddFloor";
+import AddRoom from "./Components/AddRoom";
+import AddBed from "./Components/AddBed";
+import DoctorNotes from "./Components/DoctorNotes";
+import NurseNotes from "./Components/NurseNotes";
+import ManageBed from "./Components/ManageBed";
+import AddDepartment from "./Components/AddDoctor,Department,Nurse/AddDepartment";
+import AddDoctor from "./Components/AddDoctor,Department,Nurse/AddDoctor";
+import AddNurse from "./Components/AddDoctor,Department,Nurse/AddNurse";
 
 
 export default function App() {
@@ -47,9 +57,20 @@ export default function App() {
                <Route path="/doctorpre/:UHID/:TpaId?" element={<Doctorpre/>} />
                 <Route path="/ServiceAlldata" element={<ServiceAlldata/>} />
                   <Route path="/Preceptionbill/:UHID" element={<Preceptionbill/>} />
-                   <Route path="/BedManagementSingleFile/:UHID" element={<BedManagementSingleFile/>} />
+                   {/* <Route path="/BedManagementSingleFile/:UHID" element={<BedManagementSingleFile/>} /> */}
 
-               
+                <Route path="/BedManagementSingleFile/*" element={<BedManagementSingleFile/>} />
+                 <Route path="/ManageBed/*" element={<ManageBed/>} />
+                <Route path="/ManageBed/AddWard" element={<AddWard/>} />
+                 <Route path="/ManageBed/Addfloor" element={<AddFloor/>} />
+                  <Route path="/ManageBed/Addroom" element={<AddRoom/>} />
+                   <Route path="/ManageBed/Addbed" element={<AddBed/>} />
+                   <Route path="/DoctorNotes" element={<DoctorNotes/>} />
+                  <Route path="/NurseNotes" element={<NurseNotes/>} />
+                      <Route path="/AddDepartment" element={<AddDepartment/>} />
+                         <Route path="/AddDoctor" element={<AddDoctor/>} />
+                          <Route path="/AddNurse" element={<AddNurse/>} />
+                 
                
           {/* Add more routes here */}
         </Routes>

@@ -86,6 +86,11 @@ export default function Sidebar({ isOpen, toggleSidebar }) {
         { name: "TPA Service", path: "/TPA", icon: <FileText size={18} /> },
         { name: "Service Alldata", path: "/ServiceAlldata", icon: <FileText size={18} /> },
          { name: "Bed Detail", path: "/BedManagementSingleFile", icon: <FileText size={18} /> },
+          { name: "Doctor Notes", path: "/DoctorNotes", icon: <FileText size={18} /> },
+            { name: "Nurse Notes", path: "/NurseNotes", icon: <FileText size={18} /> },
+              { name: "Add Departments", path: "/AddDepartment", icon: <FileText size={18} /> },
+               { name: "Add Doctors", path: "/AddDoctor", icon: <FileText size={18} /> },
+                { name: "Add Nurses", path: "/AddNurse", icon: <FileText size={18} /> },
         // { name: "Preception bill", path: "/Preceptionbill", icon: <FileText size={18} /> }
   ];
 

@@ -4,6 +4,8 @@ class WardController {
   async createWard(req, res) {
     try {
       const ward = await WardService.createWard(req.body);
+      console.log("body data",req.body);
+      
       res.status(201).json({
         success: true,
         message: "Ward created successfully",

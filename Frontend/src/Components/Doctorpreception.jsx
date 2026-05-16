@@ -437,6 +437,7 @@ function Opd() {
                   <div className="mt-4">
                     <div className="btn-row">
                       <h4 className="title">Medicine Advised</h4>
+                      
                       <Button
                         type="button"
                         severity="success"
@@ -600,6 +601,7 @@ function Opd() {
 
                 <div className="col-md-4">
                   <label className="form-label ">Speciality:</label>
+                   <p>{uhid?.Speciality}</p> 
                   <InputText
                     id="name"
                     name="Name"

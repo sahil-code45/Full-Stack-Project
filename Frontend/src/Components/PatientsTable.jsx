@@ -342,7 +342,7 @@ function PatientsTable() {
     },
     {
       label: "Delete",
-      icon: "pi pi-trash",
+      icon: "pi pi-trash text-danger ",
     
       command: () => handleDeleteConfirm(rowData),
     },
@@ -355,8 +355,8 @@ function PatientsTable() {
       command: () => navigate(`/doctor/${rowData.UHID}`),
     },
     {
-      label: "Bill Print",
-      icon: "pi pi-print",
+      label: "RegistrationBill Print",
+      icon: "pi pi-print text-primary",
       command: () => navigate(`/opd/${rowData.UHID}`),
     },
     {
@@ -365,15 +365,15 @@ function PatientsTable() {
       command: () => navigate(`/doctorpre/${rowData.UHID}`),
     },
     {
-      label: "Doctor Prescription Bill",
-      icon: "pi pi-file",
+      label: " Doctor Prescription Print",
+      icon: "pi pi-print text-primary",
       command: () => navigate(`/Preceptionbill/${rowData.UHID}`),
     },
 
  {
       label: "Bed Managment",
       icon: "pi pi-file",
-      command: () => navigate(`/BedManagementSingleFile/${rowData.UHID}`),
+      command: () => navigate(`/ManageBed/${rowData.UHID}`),
     },
 
 

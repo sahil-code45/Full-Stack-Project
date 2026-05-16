@@ -29,7 +29,7 @@ const BedSchema = new mongoose.Schema(
       required: true,
     },
     wardName: String,
-    wardCode: String,
+    // wardCode: String,
 
     // ✅ FIX: Make room required
     room: {

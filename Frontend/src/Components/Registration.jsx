@@ -31,7 +31,7 @@ export default function Registration() {
 
   // const labels = Alltestname.map(item => item.label);
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   // useEffect(() => {
   //   UHIDdata();
   // },[]);
@@ -55,12 +55,12 @@ export default function Registration() {
 
   function fetchOPDPrice(selectedId) {
     setTPAname(selectedId);
-    console.log("id", selectedId);
+    console.log("idsssssssss", selectedId);
 
     fetch(
       `http://localhost:5000/api/Servicebilldata/getOPDPrice?_id=${selectedId}`
     ).then((res) => {
-      res
+      res 
         .json()
         .then((data) => setOPDprice(data.data.opd_price[0].Totalamount));
     });
@@ -199,7 +199,7 @@ export default function Registration() {
   });
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchData = async () => {  
       try {
         const AllTestdata = await axios.get(
           "http://localhost:5000/api/Servicebilldata/getAllTestNames"
@@ -745,6 +745,9 @@ export default function Registration() {
           <button
             className="px-3 py-2 bg-success rounded border-0 text-white fw-bold"
             // disabled={isDisabled}
+
+
+          
             onClick={() => navigate(`/opd/${UHID}`)}
             // style={{
             //   opacity: isDisabled ? 0.6 : 1, // disabled हो तो dim

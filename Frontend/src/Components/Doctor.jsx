@@ -175,6 +175,7 @@ export default function Doctor() {
       Paraplegia: "",
       Quadriparesis: "",
       Quadriplegia: "",
+      
     },
 
     enableReinitialize: true,

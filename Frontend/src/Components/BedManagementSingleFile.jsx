@@ -5,8 +5,13 @@ import * as Yup from "yup";
 import "../../css/bedcss.css";
 import { getPatientbyID } from "../Services/userService";
 import { useParams } from "react-router-dom";
+import { getWardChargesByCategory } from "../Services/Wardcategoryprice";
+import { Flag } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
 
 const API = "http://localhost:5000/api";
+const BedAPI = "http://localhost:5000/api/wards";
+// const wardpriceApi="http://localhost:5000/api/ward-charges/getWardChargesByCategory/_id"
 
 const bedFormSchema = Yup.object({
   id: Yup.string().required("Bed ID required"),
@@ -45,78 +50,159 @@ export default function BedManagementSingleFile() {
   const [showchargesintransfer, setShowchargesintransfer] = useState(false);
   const [totalCharge, setTotalcharge] = useState(0);
   const [categories, setCategories] = useState([]);
-    const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
 
-console.log("-------------------kk",categories);
+const navigate = useNavigate()
+
+const handleNavigation = () => {
+    // Navigate to the '/about' route
+    navigate('/AddWard');
+     navigate('/Addfloor');
+      navigate('/Addroom');
+       navigate('/Addbed');
+  }
+
+  const [showPopup, setShowPopup] = useState(false);
+  const [mode, setMode] = useState(""); // floor | ward | room
+  const [inputValue, setInputValue] = useState([]);
+  const [selectedWard, setSelectedWard] = useState("");
+
+  const openPopup = (type) => {
+    setMode(type);
+    setInputValue("");
+    setSelectedWard("");
+    setShowPopup(true);
+  };
+
+  const handleSave = () => {
+    if (mode === "ward") {
+      console.log("Saving Ward:", selectedWard, inputValue);
+    } else if (mode === "floor") {
+      console.log("Saving Floor:", inputValue);
+    } else if (mode === "room") {
+      console.log("Saving Room:", inputValue);
+    } else if (mode === "bed") {
+      console.log("Saving Bed:", inputValue);
+    }
+    setShowPopup(false);
+  };
+
+  async function beddata(params) {
+    try {
+      const res = await fetch(BedAPI);
+      const data = res.json();
+      console.log("kpppppppppbabaaaaaaaaaaaaaa",data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+
+  useEffect(()=>{beddata()},[]);
+
+
+
+
+
+  const [price, setPrice] = useState(null);
+
+  // console.log(price,"99999999999998888888888888888888888888");
+
+  // console.log("-------------------kk", categories);
 
   const intervalRef = useRef(null);
 
+ 
+
+ 
+
+  //   const { _id } = useParams();
+
+  // useEffect(() => {
+
+  //   axios
+  //     .get(`http://localhost:5000/api/ward-charges/getWardChargesByCategory/${_id}`)
+  //     .then(res => console.log(res.data, "-------======================"))
+  //     .catch(err => console.error(err.response?.data || err));
+  // }, [_id]);   // ✅ Correct
+
+  const { _id } = useParams();
+
+  const handlefetchpricebycategory = (value) => {
+    // update formik value and local state from the onChange (we'll also call API)
+    // setSelectedCategory(value);
+
+    // if (!value) {
+    //   setPrice(null);
+    //   return;
+    // }
+
+    // call your existing API function which returns a promise
+    getWardChargesByCategory(_id)
+      .then((res) => {
+        console.log("API price response:", res.data);
+        // set local state
+        setPrice(res.data.price ?? res.data?.charges ?? res.data);
+        // agar tumhe Formik ke kisi field ko update karna ho, use setFieldValue passed from Formik props
+        // e.g. setFieldValue("price", res.data.price)
+      })
+      .catch((err) => {
+        console.error(
+          "Error fetching price:",
+          err.response?.data || err.message || err
+        );
+        setPrice(null);
+      });
+  };
+
+  // function handlefetchpricebycateory(e){
+  // const data=e.target.value;
+  // if(data){
+
+  // }
+  // }
+
+  //  const payload = [
+  //   {
+  //   category: "General",   // dropdown से value आएगी
+  //   price: 500,            // input field से आएगा
+  //   createdAt: new Date().toISOString()
+  // },
+  //  {
+  //   category: "ICU",   // dropdown से value आएगी
+  //   price: 1000,            // input field से आएगा
+  //   createdAt: new Date().toISOString()
+  // }
+  // ];
+
+  // useEffect(() => {
+  //   const fetchDatacharge = async () => {
+  //     try {
+  //       const res = await axios.post(`${API}/ward-charges`, payload);
+
+  //       console.log("beddddddddddddddddddd", res.data);
+  //       setCategories(res.data);
+  //     } catch (e) {
+  //       console.error(e);
+  //       setMessage("Failed to fetch beds");
+  //     }
+  //   };
+
+  //   fetchDatacharge();
+  // }, []); // dependency array required
+
   useEffect(() => {
-    if (!assignedBedId) return;
+    const fetchCategories = async () => {
+      try {
+        const res = await axios.get(`${API}/ward-charges`);
+        setCategories(res.data); // <-- yahin se aa raha hai categories
+      } catch (error) {
+        console.error("Failed to load categories", error);
+      }
+    };
 
-    intervalRef.current = setInterval(() => {
-      fetchCharges(assignedBedId);
-    }, 1000);
-
-    return () => clearInterval(intervalRef.current);
-  }, [assignedBedId]);
-
-  const stopTimer = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-  };
-
-
-
-
-//  const payload = [
-//   {
-//   category: "General",   // dropdown से value आएगी
-//   price: 500,            // input field से आएगा
-//   createdAt: new Date().toISOString()
-// },
-//  {
-//   category: "ICU",   // dropdown से value आएगी
-//   price: 1000,            // input field से आएगा
-//   createdAt: new Date().toISOString()
-// }
-// ];
-
-// useEffect(() => {
-//   const fetchDatacharge = async () => {
-//     try {
-//       const res = await axios.post(`${API}/ward-charges`, payload);
-
-//       console.log("beddddddddddddddddddd", res.data);
-//       setCategories(res.data);
-//     } catch (e) {
-//       console.error(e);
-//       setMessage("Failed to fetch beds");
-//     }
-//   };
-
-//   fetchDatacharge();
-// }, []); // dependency array required
-
-
-
-
-useEffect(() => {
-  const fetchCategories = async () => {
-    try {
-      const res = await axios.get(`${API}/ward-charges`);
-      setCategories(res.data);  // <-- yahin se aa raha hai categories
-    } catch (error) {
-      console.error("Failed to load categories", error);
-    }
-  };
-
-  fetchCategories();
-}, []);
-
-
+    fetchCategories();
+  }, []);
 
   const handleShowCharges = () => {
     if (hasFetchedCharges) {
@@ -130,62 +216,57 @@ useEffect(() => {
 
   const { UHID } = useParams();
 
-  console.log("ppppppppppppppppddddddddddd", Uhid);
+  // console.log("ppppppppppppppppddddddddddd", Uhid);
 
-  useEffect(() => {
-    if (!UHID) return console.log("not found UHID");
+  // useEffect(() => {
+  //   if (!UHID) return console.log("not found UHID");
 
-    getPatientbyID(UHID)
-      .then((res) => {
-        setuhid(res.UHID);
-        // setTpaId(res.TPAid);
-        // setMLC(res.MLC);
-        setDetail(res);
-        console.log("Patient datasssssshhhhhhh:", res);
-      })
-      .catch((err) => {
-        console.error("Error fetching patient:", err);
-      });
-  }, [UHID]);
+  //   getPatientbyID(UHID)
+  //     .then((res) => {
+  //       setuhid(res.UHID);
+  //       // setTpaId(res.TPAid);
+  //       // setMLC(res.MLC);
+  //       setDetail(res);
+  //       console.log("Patient datasssssshhhhhhh:", res);
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error fetching patient:", err);
+  //     });
+  // }, [UHID]);/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+  //   useEffect(() => {
+  //   const fetchDatacharge = async () => {
+  //     try {
+  //       const res = await axios.post(`${API}/ward-charges:id`);
 
+  //       console.log("beddddddddddddddddddd", res.data);
+  //       // setCategories(res.data);
+  //     } catch (e) {
+  //       console.error(e);
+  //       setMessage("Failed to fetch beds");
+  //     }
+  //   };
 
+  //   fetchDatacharge();
+  // }, []);
 
+  // const fetchBeds = async () => {
+  //   try {
+  //     const res = await axios.get(`${API}/beds`);
+  //     console.log("beddddddddddddddddddd", res);
 
-//   useEffect(() => {
-//   const fetchDatacharge = async () => {
-//     try {
-//       const res = await axios.post(`${API}/ward-charges:id`);
+  //     setBeds(res.data);
+  //   } catch (e) {
+  //     console.error(e);
+  //     setMessage("Failed to fetch beds");
+  //     setTimeout(() => setMessage(null), 2000);
+  //   }
+  // };
 
-//       console.log("beddddddddddddddddddd", res.data);
-//       // setCategories(res.data);
-//     } catch (e) {
-//       console.error(e);
-//       setMessage("Failed to fetch beds");
-//     }
-//   };
-
-//   fetchDatacharge();
-// }, []);
-
-
-  const fetchBeds = async () => {
-    try {
-      const res = await axios.get(`${API}/beds`);
-      console.log("beddddddddddddddddddd", res);
-
-      setBeds(res.data);
-    } catch (e) {
-      console.error(e);
-      setMessage("Failed to fetch beds");
-      setTimeout(() => setMessage(null), 2000);
-    }
-  };
-
-  useEffect(() => {
-    fetchBeds();
-    // eslint-disable-next-line
-  }, []);
+  // useEffect(() => {
+  //   fetchBeds();
+  //   // eslint-disable-next-line
+  // }, []);
 
   const generateNextId = () => {
     if (beds.length === 0) return "1";
@@ -239,10 +320,23 @@ useEffect(() => {
     setShowForm(true);
   };
 
-  const openAdd = () => {
-    setEditing(null);
-    setShowForm(true);
-  };
+  // const openAdd = () => {
+  //   setEditing(null);
+  //   setShowForm(true);
+  // };
+
+  //  const Addward=()=>{
+  // setAddWard(true);
+  //  setShowPopup(true);
+  //  }
+
+  // const Addfloor = () => {
+  //   setShowPopup(true);
+  // };
+
+  // const AddRoom = () => {
+  //   setShowPopup(true);
+  // };
 
   const openAssignModal = (bed) => {
     setEditing(bed || null);
@@ -314,7 +408,7 @@ useEffect(() => {
       // const totalCharges = res.data?.totalCharge ?? null;
       // setTotalcharge(totalCharges);
 
-      setChargesByBed((prev) => ({   
+      setChargesByBed((prev) => ({
         ...prev,
         [key]: res.data,
 
@@ -383,18 +477,46 @@ useEffect(() => {
 
         <div className="flex gap-2">
           <button
+      onClick={() => navigate("/BedManagementSingleFile/Addfloor", { state: { openPopup: true } })}
+      className="px-3 py-2 bg-blue-600 text-white rounded"
+    >
+      + Add Floor
+    </button>
+ <button
+      onClick={() => navigate("/BedManagementSingleFile/AddWard", { state: { openPopup: true } })}
+      className="px-3 py-2 bg-blue-600 text-white rounded"
+    >
+      + Add Ward
+    </button>
+
+          <button
+      onClick={() => navigate("/BedManagementSingleFile/Addroom", { state: { openPopup: true } })}
+      className="px-3 py-2 bg-blue-600 text-white rounded"
+    >
+      + Add Room
+    </button>
+
+           <button
+      onClick={() => navigate("/BedManagementSingleFile/Addbed", { state: { openPopup: true } })}
+      className="px-3 py-2 bg-blue-600 text-white rounded"
+    >
+      + Add Bed
+    </button>
+
+          {/* <button
             onClick={openAdd}
             className="px-3 py-2 rounded bg-blue-600 text-white"
           >
             + Add Bed
-          </button>
-          <button
+          </button> */}
+          {/* <button
             onClick={() => openAssignModal(null)}
             className="px-3 py-2 rounded bg-green-600 text-white"
           >
             Assign Patient
-          </button>
-          <button
+          </button> */}
+
+          {/* <button
             onClick={() => {
               const name = window.prompt("Name for auto-assign:");
               if (!name) return;
@@ -412,9 +534,144 @@ useEffect(() => {
             className="px-3 py-2 rounded border"
           >
             Auto-Assign
-          </button>
+          </button> */}
         </div>
+
+
+        
       </header>
+
+      {showPopup && (
+        <div
+          className="modal show"
+          style={{ display: "block", background: "rgba(0,0,0,0.5)" }}
+        >
+          <div className="modal-dialog">
+            <div className="modal-content">
+              <h3 className="p-2">
+                {mode === "ward"
+                  ? "Add Ward"
+                  : mode === "floor"
+                  ? "Add Floor"
+                  : mode === "room"
+                  ? "Add Room"
+                  : mode === "bed"
+                  ? "Add Bed"
+                  : ""}
+              </h3>
+
+              <div className="modal-body">
+                {/* SHOW DROPDOWN ONLY IN WARD MODE */}
+                {mode === "ward" && (
+                  <select
+                    className="form-control mb-3"
+                    value={selectedWard}
+                    onChange={(e) => setSelectedWard(e.target.value)}
+                  >
+                    <option value="">Select floor</option>
+                    <option value="General">General</option>
+                    <option value="ICU">ICU</option>
+                  </select>
+                )}
+
+                {mode === "room" && (
+                  <div>
+                    <select
+                      className="form-control mb-3"
+                      value={selectedWard}
+                      onChange={(e) => setSelectedWard(e.target.value)}
+                    >
+                      <option value="">Select floor</option>
+                      <option value="General">General</option>
+                      <option value="ICU">ICU</option>
+                    </select>
+
+                    <select
+                      className="form-control mb-3"
+                      value={selectedWard}
+                      onChange={(e) => setSelectedWard(e.target.value)}
+                    >
+                      <option value="">Select Ward</option>
+                      <option value="General">General</option>
+                      <option value="ICU">ICU</option>
+                    </select>
+                  </div>
+                )}
+
+                {mode === "bed" && (
+                  <div>
+                    <select
+                      className="form-control mb-3"
+                      value={selectedWard}
+                      onChange={(e) => setSelectedWard(e.target.value)}
+                    >
+                      <option value="">Select floor</option>
+                      <option value="General">General</option>
+                      <option value="ICU">ICU</option>
+                    </select>
+
+                    <select
+                      className="form-control mb-3"
+                      value={selectedWard}
+                      onChange={(e) => setSelectedWard(e.target.value)}
+                    >
+                      <option value="">Select Ward</option>
+                      <option value="General">General</option>
+                      <option value="ICU">ICU</option>
+                    </select>
+
+                    <select
+                      className="form-control mb-3"
+                      value={selectedWard}
+                      onChange={(e) => setSelectedWard(e.target.value)}
+                    >
+                      <option value="">Select Room</option>
+                      <option value="General">General</option>
+                      <option value="ICU">ICU</option>
+                    </select>
+                  </div>
+                )}
+
+                {/* Comman input field for all button but condition wise change */}
+                <input
+                  type="text"
+                  className="form-control mb-3"
+                  placeholder={
+                    mode === "ward"
+                      ? "Add Ward "
+                      : mode === "floor"
+                      ? "Add Floor"
+                      : mode === "room"
+                      ? "Add Room"
+                      : mode === "bed"
+                      ? "Add Bed"
+                      : ""
+                  }
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                />
+              </div>
+
+              <div className="modal-footer">
+                <button
+                  className="btn btn-secondary"
+                  onClick={() => setShowPopup(false)}
+                >
+                  Cancel
+                </button>
+                <button className="btn btn-primary" onClick={handleSave}>
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 
+      {addfloor && <h1>floor</h1>}
+
+      {addroom && <h1>room</h1>} */}
 
       <div className="flex gap-3 mb-4">
         <input
@@ -650,7 +907,7 @@ useEffect(() => {
                 console.log("valuesssssssssby", values);
 
                 try {
-                  // First API call: assign the patient (name, age) to the bed
+                 
                   await axios.post(`${API}/beds/${values.bedId}/assign`, {
                     name: values.name,
                     age: values.age ? Number(values.age) : null,
@@ -761,10 +1018,11 @@ useEffect(() => {
       )}
 
       {/* Add / Edit bed form modal (Formik) */}
+
       {showForm && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded shadow-lg w-full max-w-xl p-6">
-            <div className="flex items-center justify-between mb-4">
+          <div className="bg-white rounded shadow-lg w-full max-w-xl p-6 ">
+            <div className="flex items-center justify-between mb-4 ">
               <h2 className="text-lg font-semibold">
                 {editing ? `Edit ${editing.id}` : "Add Bed"}
               </h2>
@@ -862,29 +1120,52 @@ useEffect(() => {
                       <option>Stepdown</option>
                     </Field>
                   </div> */}
-
                   <div>
-  <label className="block text-sm">Type</label>
+                    <label className="block text-sm">Type</label>
 
-  <Field
-    as="select"
-    name="type"
-    className="w-full p-2 border rounded"
-    onChange={(e) => {
-      setFieldValue("type", e.target.value);   // Formik mein set hoga
-      setSelectedCategory(e.target.value);     // Tumhara local state bhi update
-    }}
-  >
-    <option value={selectedCategory}>Select Category</option>
+                    {/* <Field
+                      as="select"
+                      name="type"
+                      className="w-full p-2 border rounded"
+                      onChange={(e) => {
+                        setFieldValue("type", e.target.value); // Formik mein set hoga
+                        setSelectedCategory(e.target.value); // Tumhara local state bhi update
+                      }}
+                    >
+                      <option value={selectedCategory}>Select Category</option>
 
-    {categories.map((item) => (
-      <option key={item.category} value={item.category}>
-        {item.category}
-      </option>
-    ))}
-  </Field>
-</div>
+                      {categories.map((item) => (
+                        <option key={item.category} value={item.category} onChange={handlefetchpricebycateory}>
+                          {item.category}
+                        </option>
+                      ))}
+                    </Field> */}
 
+                    <Field
+                      as="select"
+                      name="type"
+                      className="w-full p-2 border rounded"
+                      onChange={(e) => {
+                        const value = e.target.value;
+
+                        setFieldValue("type", value); // Formik value update
+                        setSelectedCategory(value); // Local state update
+
+                        handlefetchpricebycategory(value); // 🚀 API call
+                      }}
+                    >
+                      <option value={selectedCategory}>Select Category</option>
+
+                      {categories.map((item) => (
+                        <option
+                          key={item._id ?? item.category[0]}
+                          value={item.category[0]}
+                        >
+                          {item.category[0]}
+                        </option>
+                      ))}
+                    </Field>
+                  </div>
                   <div>
                     <label className="block text-sm">Status</label>
                     <Field
@@ -924,16 +1205,12 @@ useEffect(() => {
                       Cancel
                     </button>
 
-
                     <button
                       type="submit"
                       className="px-3 py-2 bg-blue-600 text-white rounded"
                     >
-                      {editing ? "Update" : "Addss"}      
+                      {editing ? "Update" : "Addss"}
                     </button>
-
-
-
                   </div>
                 </Form>
               )}

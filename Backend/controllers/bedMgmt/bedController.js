@@ -4,7 +4,7 @@ class BedController {
   async createBeds(req, res) {
     try {
       const result = await BedService.createBedes(req.body);
-      console.error("Controller Error:", req.body);
+      // console.error("Controller Error:", req.body);
       res
         .status(201)
         .json({ success: true, message: "Beds created", data: result });
@@ -14,7 +14,7 @@ class BedController {
     }
   }
 
-  async getAllBeds(req, res) {
+  async getAllBeds(req, res) {    
     try {
       const beds = await BedService.getAllBeds(req.query);
       res.json({ success: true, count: beds.length, data: beds });

@@ -17,7 +17,7 @@ const WardSchema = new mongoose.Schema(
     wardName: { type: String, required: true, trim: true },
     wardCode: {
       type: String,
-      required: true,
+      // required: true,
       unique: true,
       uppercase: true,
       trim: true,
@@ -36,6 +36,7 @@ const WardSchema = new mongoose.Schema(
     },
     totalRooms: { type: Number, default: 0, min: 0 },
     totalBeds: { type: Number, required: true, min: 1 },
+
     hourlyCharge: { type: Number, default: 0 },
     dailyCharge: { type: Number, default: 0 },
     facilities: [String],
