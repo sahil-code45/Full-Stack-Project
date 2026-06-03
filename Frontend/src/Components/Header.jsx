@@ -1,18 +1,25 @@
 import React from "react";
 import logo from "../assets/logowebsite11.png"; // apna logo ka path yahan import karo
-
+import { useLocation } from "react-router-dom";
 export default function Header({ toggleSidebar }) {
+  const location = useLocation();
+
+  const hideButton =
+    location.pathname === "/login" || location.pathname === "/Register" ;
   return (
     <div className="d-flex justify-content-between align-items-center  btn-custom text-white px-3 py-3 shadow fixed-top">
       {/* Left Section: Sidebar Toggle + Logo */}
       <div className="d-flex align-items-center">
         {/* Sidebar Toggle Button */}
-        <button
-          onClick={toggleSidebar}
-          className="btn btn-outline-light btn-sm me-2"
-        >
-          ☰
-        </button>
+
+        {!hideButton && (
+          <button
+            onClick={toggleSidebar}
+            className="btn btn-outline-light btn-sm me-2"
+          >
+            ☰
+          </button>
+        )}
 
         {/* Logo */}
         <img

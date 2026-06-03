@@ -55,6 +55,8 @@ export const getPatientbyID = async (UHID) => {
   try {
     const response = await axios.get(
       `${API_BASE_URL}/patients/getPatientsbyID/${UHID}`
+
+      
     );
     console.log(response);
     

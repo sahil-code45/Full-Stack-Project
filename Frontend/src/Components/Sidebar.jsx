@@ -1,6 +1,3 @@
-
-
-
 // import React from "react";
 // import { Link, useLocation } from "react-router-dom";
 
@@ -36,7 +33,7 @@
 //       <div className="offcanvas-body p-0">
 //         <ul className="list-group list-group-flush">
 //           {menuItems.map((item) => {
-//             const isActive = location.pathname === item.path;      
+//             const isActive = location.pathname === item.path;
 //         return (
 //               <li key={item.name} className="list-group-item">
 //                 <Link
@@ -57,8 +54,6 @@
 //   );
 // }
 
-
-
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -67,31 +62,53 @@ import {
   Search,
   Stethoscope,
   ClipboardList,
-  UserRound,   // 👈 Nurse ki jagah UserRound use kiya
+  UserRound, // 👈 Nurse ki jagah UserRound use kiya
   FileText,
+   Bot ,
 } from "lucide-react";
 
 export default function Sidebar({ isOpen, toggleSidebar }) {
   const location = useLocation();
 
   const menuItems = [
-    { name: "Registration", path: "/registration", icon: <UserPlus size={18} /> },
+    {
+      name: "Registration",
+      path: "/registration",
+      icon: <UserPlus size={18} />,
+    },
     { name: "Find Patient", path: "/Allpatient", icon: <Search size={18} /> },
     // { name: "Doctor", path: "/doctor", icon: <Stethoscope size={18} /> },
     // { name: "Receptionist", path: "/receptionist", icon: <ClipboardList size={18} /> },
-    { name: "Nurse", path: "/nurse", icon: <UserRound size={18} /> },  // ✅ fixed
+    { name: "Nurse", path: "/nurse", icon: <UserRound size={18} /> }, // ✅ fixed
     { name: "Bill Service", path: "/services", icon: <FileText size={18} /> },
-      // { name: "OPD Bill Print", path: "/opd", icon: <FileText size={18} /> },
-      //  { name: "Doctor preception", path: "/doctorpre", icon: <FileText size={18} /> },
-        { name: "TPA Service", path: "/TPA", icon: <FileText size={18} /> },
-        { name: "Service Alldata", path: "/ServiceAlldata", icon: <FileText size={18} /> },
-         { name: "Bed Detail", path: "/BedManagementSingleFile", icon: <FileText size={18} /> },
-          { name: "Doctor Notes", path: "/DoctorNotes", icon: <FileText size={18} /> },
-            { name: "Nurse Notes", path: "/NurseNotes", icon: <FileText size={18} /> },
-              { name: "Add Departments", path: "/AddDepartment", icon: <FileText size={18} /> },
-               { name: "Add Doctors", path: "/AddDoctor", icon: <FileText size={18} /> },
-                { name: "Add Nurses", path: "/AddNurse", icon: <FileText size={18} /> },
-        // { name: "Preception bill", path: "/Preceptionbill", icon: <FileText size={18} /> }
+    // { name: "OPD Bill Print", path: "/opd", icon: <FileText size={18} /> },
+    //  { name: "Doctor preception", path: "/doctorpre", icon: <FileText size={18} /> },
+    { name: "TPA Service", path: "/TPA", icon: <FileText size={18} /> },
+    {
+      name: "Service Alldata",
+      path: "/ServiceAlldata",
+      icon: <FileText size={18} />,
+    },
+    {
+      name: "Bed Detail",
+      path: "/BedManagementSingleFile",
+      icon: <FileText size={18} />,
+    },
+    {
+      name: "Doctor Notes",
+      path: "/DoctorNotes",
+      icon: <FileText size={18} />,
+    },
+    { name: "Nurse Notes", path: "/NurseNotes", icon: <FileText size={18} /> },
+    {
+      name: "Add Departments",
+      path: "/AddDepartment",
+      icon: <FileText size={18} />,
+    },
+    { name: "Add Doctors", path: "/AddDoctor", icon: <FileText size={18} /> },
+    { name: "Add Nurses", path: "/AddNurse", icon: <FileText size={18} /> },
+    { name: "ChatAi", path: "/Chat", icon:  <Bot  size={18} /> },
+    // { name: "Preception bill", path: "/Preceptionbill", icon: <FileText size={18} /> }
   ];
 
   return (
@@ -144,6 +161,3 @@ export default function Sidebar({ isOpen, toggleSidebar }) {
     </div>
   );
 }
-
-
-

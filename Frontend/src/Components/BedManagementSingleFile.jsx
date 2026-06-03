@@ -278,9 +278,9 @@ const handleNavigation = () => {
 
   // counts
   const counts = beds.reduce(
-    (acc, b) => {
+    (acc, b) => {  
       acc[b.status] = (acc[b.status] || 0) + 1;
-      return acc;
+      return acc; 
     },
     { available: 0, occupied: 0, maintenance: 0 }
   );
